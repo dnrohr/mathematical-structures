@@ -83,7 +83,12 @@ function pen(svg: SVGSVGElement) {
   }
   return { line, dot, label, arrow };
 }
-export function draw(svg: SVGSVGElement, chapter: number, state: Snapshot) {
+export function draw(
+  svg: SVGSVGElement,
+  chapter: number,
+  state: Snapshot,
+  report?: (values: number[]) => void,
+) {
   const { line, dot, label, arrow } = pen(svg);
   const { time: t, values: v, samples, weights } = state;
   const get = (key: string) => v[key]!;
@@ -121,6 +126,7 @@ export function draw(svg: SVGSVGElement, chapter: number, state: Snapshot) {
       '6 8',
       0.65,
     );
+    report?.([(u - 320) / scale, (190 - w) / scale]);
     arrow(u - 320, w - 190, a, '');
     arrow(x, y, b, '8 6');
     dot(320, 190, 5, ink);
@@ -155,6 +161,7 @@ export function draw(svg: SVGSVGElement, chapter: number, state: Snapshot) {
     const [x, y] = at(t),
       p = 212 + 68 * x,
       q = 428 + 68 * y;
+    report?.([x, y]);
     for (const X of [36, 604])
       line(
         [
@@ -237,6 +244,7 @@ export function draw(svg: SVGSVGElement, chapter: number, state: Snapshot) {
       mode = Math.round(t);
     const vals =
       chapter === 4 ? basis[mode]!.v : propagate(basis, get('source') - 1, t, chapter === 3);
+    report?.(chapter === 4 ? basis.map((v) => v.value) : vals);
     edges.forEach(([j, k], i) => {
       const [x, y] = points[j]!,
         [u, w] = points[k]!,
@@ -326,6 +334,7 @@ export function draw(svg: SVGSVGElement, chapter: number, state: Snapshot) {
   }
   if (chapter === 6) {
     const { terms, values } = fourier(samples, get('limit'), t);
+    report?.(values);
     const path = (xs: number[]) =>
       xs.map((z, i): Point => [38 + (564 * i) / (N - 1), 143 - 89 * z]);
     for (let i = 0; i < 9; i++)
@@ -379,6 +388,7 @@ export function draw(svg: SVGSVGElement, chapter: number, state: Snapshot) {
     steps = Math.floor(t);
   const first = diffuse(shift(samples, shiftBy), steps, link),
     second = shift(diffuse(samples, steps, link), shiftBy);
+  report?.(first);
   function ring(x: number, xs: number[], color: string, name: string) {
     const point = (i: number, r: number): Point => [
       x + r * Math.sin(((i - 0.5) * tau) / N),

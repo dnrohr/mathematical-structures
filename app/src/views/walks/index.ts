@@ -8,18 +8,19 @@ import { readWalkPosition } from '../../shell/local';
 import { h } from '../common/dom';
 import type { View } from '../common/view';
 import { walkHash } from '../walk';
+import { findLab } from '../lab/registry';
+import { progress } from '../lab/state';
+import { cover } from '../lab/cover';
 
 export function walksView(atlas: Atlas): View {
   const el = h(
     'div',
-    { class: 'walks content' },
+    { class: 'walks content lab-index' },
     h('header', { class: 'page-header' }, h('h1', {}, 'Guided walks')),
     h(
       'p',
       { class: 'tagline' },
-      'Curated tours through the atlas, one typed claim at a time. Every hop is either an ' +
-        'edge from the graph or an explicitly flagged jump — a walk never implies a ' +
-        'connection the map does not make.',
+      'Start anywhere. Run an experiment, follow its mathematical connections, or compare two chapters side by side. Your progress stays in this browser.',
     ),
     atlas.walks.length === 0
       ? h('p', { class: 'empty-state' }, 'No walks are published yet.')
@@ -32,18 +33,32 @@ export function walksView(atlas: Atlas): View {
             // exists beyond step 1, and nothing depends on it being there.
             const stored = readWalkPosition(walk.id);
             const resume = stored !== null && stored > 1 && stored <= walk.steps.length;
+            const stages = walk.steps.map((s, i) => {
+              const lab = findLab(walk.id + '/' + s.slug);
+              return {
+                name: atlas.node(s.slug)?.canonical_name ?? s.slug,
+                status: lab ? progress(lab) : 'unvisited',
+                href: walkHash(walk.id, i + 1),
+              };
+            });
             return h(
               'li',
               { class: 'walk-card' },
+              cover(walk.id),
               h('h2', {}, h('a', { href: walkHash(walk.id, 1) }, walk.title)),
               h('p', { class: 'summary' }, walk.summary),
               h(
                 'p',
                 { class: 'walk-route' },
-                `${String(walk.steps.length)} steps: `,
-                walk.steps
-                  .map((step) => atlas.node(step.slug)?.canonical_name ?? step.slug)
-                  .join(' → '),
+                `${walk.steps.length} steps · ${stages.filter((s) => s.status === 'complete').length} complete`,
+                stages.map((stage, i) =>
+                  h(
+                    'a',
+                    { href: stage.href, class: 'lab-progress ' + stage.status },
+                    h('span', {}, i + 1 + '  ' + stage.name),
+                    h('small', {}, stage.status),
+                  ),
+                ),
               ),
               resume &&
                 h(
