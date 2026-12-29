@@ -14,6 +14,15 @@ every merge to `main` deploys.
 
 ## Using the atlas
 
+**Try the [interactive Eigenvalue Tour](https://dnrohr.github.io/mathematical-structures/#/walk/eigenvalue-tour).**
+Drag a vector, couple two oscillators, follow probability and heat through a
+network, then draw a wave and test its symmetry. Each chapter has a ready
+example, keyboard controls, optional hints, and a mathematical explanation.
+Your browser remembers each experiment separately. Use **Preview from** to
+copy a network between steps 3–5 or a drawn profile from step 6 to step 7.
+**Restore previous** switches back to the snapshot from before the import.
+Shared links open the chapter without sending your local settings.
+
 The atlas is usable in three forms.
 
 **Read it in the app.** Start from what your problem *looks like* (the

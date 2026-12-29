@@ -87,8 +87,11 @@ async function boot(): Promise<void> {
 
   const shell = createShell(root, result.atlas);
   let firstRoute = true;
+  let previous: View | undefined;
   startRouter((route) => {
+    previous?.dispose?.();
     const view = viewFor(result.atlas, route);
+    previous = view;
     shell.main.replaceChildren(view.el);
     shell.setTitle(view.title);
     // In-app navigation moves focus to the new view (screen readers

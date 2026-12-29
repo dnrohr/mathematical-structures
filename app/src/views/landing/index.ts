@@ -235,6 +235,11 @@ export function landingView(atlas: Atlas, opts: LandingState = {}): View {
         variant: 'hero',
         placeholder: 'Try “poles”, “perfect adaptation”, “eigenvalues”…',
       }),
+      h(
+        'a',
+        { class: 'ev-entry', href: '#/walk/eigenvalue-tour' },
+        'Explore the interactive Eigenvalue Tour →',
+      ),
     ),
     h('section', { class: 'landing-section' }, h('h2', {}, 'Start from a symptom'), symptoms),
     applicationsSection(atlas, opts),

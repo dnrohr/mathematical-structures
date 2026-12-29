@@ -167,7 +167,9 @@ problem whose mathematical form they haven't recognized yet.
   should be able to tell at a glance whether they are looking at mathematics or
   hypothesis.
 - **Fast and quiet.** Every navigation is instant (static data, client-side routing).
-  No loading spinners for core content, no animation beyond gentle graph settling.
+  No loading spinners for core content. Apart from gentle graph settling, motion is
+  limited to visitor-controlled experiments in the Eigenvalue Tour. Provide pause,
+  single steps, and reduced-motion support.
 - **Light and dark themes**, both first-class; graph and math rendering must remain
   legible in both.
 - **Keyboard-first affordances** for the Explorer: `/` to search, arrow-hop along edges.
