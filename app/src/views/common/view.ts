@@ -5,4 +5,5 @@ export interface View {
   el: HTMLElement;
   /** Runs after the element is attached (scroll/focus work). */
   onMount?: () => void;
+  dispose?: () => void;
 }

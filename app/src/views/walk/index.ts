@@ -16,6 +16,8 @@ import { edgeClaim } from '../common/edge-claim';
 import { graphPanel } from '../common/graph-panel';
 import { nodeLink } from '../common/node-link';
 import type { View } from '../common/view';
+import { experiment } from '../eigen';
+import { chapters } from '../eigen/chapters';
 
 export function walkHash(id: string, step: number): string {
   return step > 1 ? `#/walk/${id}?step=${String(step)}` : `#/walk/${id}`;
@@ -122,13 +124,17 @@ export function walkView(atlas: Atlas, id: string, step?: number): View | null {
     ),
   );
 
+  const lab =
+    id === 'eigenvalue-tour' && chapters[n - 1]?.slug === current.slug ? experiment(n) : null;
   const el = h(
     'div',
-    { class: 'walk content' },
+    { class: lab ? 'walk content ev-walk' : 'walk content' },
     h('header', { class: 'page-header' }, h('h1', {}, walk.title)),
-    h('p', { class: 'tagline' }, walk.summary),
+    !lab && h('p', { class: 'tagline' }, walk.summary),
     resume,
     positionBar,
+    lab?.el,
+    lab && h('p', { class: 'tagline' }, walk.summary),
     arrivalSection(atlas, walk, n),
     h(
       'section',
@@ -159,5 +165,9 @@ export function walkView(atlas: Atlas, id: string, step?: number): View | null {
     h('p', { class: 'section-hint' }, h('a', { href: '#/walks' }, '← All walks')),
   );
 
-  return { title: `${walk.title} (step ${String(n)} of ${String(total)})`, el };
+  return {
+    title: `${walk.title} (step ${String(n)} of ${String(total)})`,
+    el,
+    dispose: lab?.dispose,
+  };
 }

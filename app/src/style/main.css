@@ -3439,3 +3439,338 @@ a.facet-chip.facet-zero {
     clip: rect(0 0 0 0);
   }
 }
+
+/* Eigenvalue Tour. All diagram colors follow the reader's theme. */
+.ev-entry {
+  display: inline-block;
+  margin-top: 1rem;
+  font: 600 0.95rem var(--font-ui);
+}
+.ev-walk {
+  max-width: 82rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+.ev-walk > * {
+  grid-column: 1/-1;
+  min-width: 0;
+}
+.ev-walk > .page-header {
+  grid-column: 1;
+  margin: 0;
+}
+.ev-walk .walk-position {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+  border: 0;
+  background: none;
+  padding: 0.5rem 0;
+}
+.ev-walk > :is(.tagline, .walk-stop, .walk-arrival, .walk-stops-section, .walk-bridge) {
+  width: 100%;
+  max-width: 52rem;
+  margin-inline: auto;
+}
+.ev {
+  --ev-paper: var(--bg-raised);
+  --ev-grid: color-mix(in srgb, var(--ink) 16%, transparent);
+  --ev-a: light-dark(#006d72, #63eadb);
+  --ev-b: light-dark(#9b3f23, #ffac79);
+  --ev-c: light-dark(#6740ad, #c7acff);
+  color-scheme: light dark;
+  font: 0.96rem/1.48 var(--font-ui);
+  margin: 0.7rem 0 2.5rem;
+}
+[data-theme='light'] .ev {
+  color-scheme: light;
+}
+[data-theme='dark'] .ev {
+  color-scheme: dark;
+}
+.ev-tabs {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.3rem;
+}
+.ev-tabs a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: 0.5rem;
+  border-top: 2px solid var(--rule);
+  text-decoration: none;
+  color: var(--ink-muted);
+  padding: 0.7rem 0.2rem;
+  font-size: 0.85rem;
+}
+.ev-tabs span,
+.ev-eyebrow {
+  font: 600 0.77rem var(--font-mono);
+  letter-spacing: 0.09em;
+}
+.ev-tabs a:is(:hover, [aria-current]) {
+  border-color: var(--ev-a);
+  color: var(--ev-a);
+  background: linear-gradient(color-mix(in srgb, var(--ev-a) 8%, transparent), transparent);
+}
+.ev-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2.35fr) minmax(19rem, 1fr);
+  gap: clamp(1rem, 3vw, 3rem);
+  align-items: start;
+}
+.ev-board,
+.ev-preview > div,
+.ev-finale > div {
+  border-radius: 1.2rem;
+  border: 1px solid var(--rule);
+  background:
+    radial-gradient(
+      ellipse at 45% 38%,
+      color-mix(in srgb, var(--ev-a) 7%, transparent),
+      transparent 68%
+    ),
+    var(--ev-paper);
+  box-shadow: 0 12px 42px color-mix(in srgb, var(--shadow) 52%, transparent);
+}
+.ev-board {
+  position: sticky;
+  top: 1rem;
+  min-width: 0;
+  overflow: hidden;
+}
+.ev svg {
+  display: block;
+  width: 100%;
+  font-family: var(--font-mono);
+}
+.ev-interactive {
+  touch-action: none;
+  cursor: crosshair;
+}
+.ev-legend,
+.ev-transport,
+.ev-presets,
+.ev-transfer {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.ev-legend {
+  justify-content: center;
+  gap: 1.6rem;
+  padding: 1rem 0.5rem 0.4rem;
+  font-size: 0.83rem;
+  font-weight: 600;
+}
+.ev-key {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ev-a);
+}
+.ev-key-1 {
+  color: var(--ev-b);
+}
+.ev-key:before {
+  content: '';
+  width: 1.15rem;
+  border-top: 3px solid;
+}
+.ev-readout {
+  padding: 1rem 0.8rem;
+  text-align: center;
+  font: 0.88rem/1.5 var(--font-mono);
+  min-height: 3.6rem;
+}
+.ev-transport {
+  border-top: 1px solid var(--rule);
+  padding: 1rem;
+}
+.ev button,
+.ev select {
+  font: 600 0.84rem var(--font-ui);
+  border: 1px solid var(--rule);
+  border-radius: 0.55rem;
+  padding: 0.52rem 0.75rem;
+  background: var(--ev-paper);
+  color: var(--ink);
+  cursor: pointer;
+  min-height: 2.5rem;
+}
+.ev button:hover,
+.ev select:hover {
+  border-color: var(--ev-a);
+  color: var(--ev-a);
+}
+.ev-transport button:first-child {
+  background: var(--ev-a);
+  color: var(--ev-paper);
+  min-width: 4.6rem;
+}
+.ev input {
+  accent-color: var(--ev-a);
+  cursor: pointer;
+  min-width: 0;
+  min-height: 1.55rem;
+  margin: 0;
+  width: 100%;
+}
+.ev-transport input {
+  flex: 1;
+  min-width: 4rem;
+}
+.ev-clock {
+  font: 0.82rem var(--font-mono);
+  min-width: 4.3rem;
+  text-align: center;
+}
+.ev-guide p {
+  margin: 0 0 0.9rem;
+}
+.ev-guide h2,
+.ev-finale h2 {
+  font:
+    500 clamp(2rem, 3.3vw, 3.4rem)/1.04 Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  margin: 0.25rem 0 1rem;
+}
+.ev-guide .ev-eyebrow {
+  color: var(--ev-a);
+  text-transform: uppercase;
+  margin: 0.45rem 0 0.85rem;
+}
+.ev-question {
+  font-weight: 650;
+  font-size: 1.05rem;
+}
+.ev-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem 1.15rem;
+  margin: 1.35rem 0;
+}
+.ev-fields label {
+  font-size: 0.85rem;
+  font-weight: 550;
+}
+.ev-fields label:first-child:nth-last-child(odd) {
+  grid-column: 1/-1;
+}
+.ev-fields span {
+  float: right;
+  color: var(--ev-a);
+  font: 600 0.85rem var(--font-mono);
+}
+.ev-guide details {
+  border-top: 1px solid var(--rule);
+  padding: 0.7rem 0;
+}
+.ev-guide summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--link);
+}
+.ev-guide details p {
+  margin: 0.75rem 0 0;
+}
+.ev-transfer:not(:empty) {
+  margin-top: 0.8rem;
+}
+.ev-status {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  margin-top: 0.5rem;
+}
+.ev-preview:not(:empty),
+.ev-finale {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.ev-finale {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.ev-finale h2 {
+  grid-column: 1/-1;
+  font-size: 2rem;
+}
+.ev-preview > div,
+.ev-finale > div {
+  padding: 1rem;
+}
+@media (max-width: 65rem) {
+  .ev-layout {
+    grid-template-columns: minmax(0, 1.8fr) minmax(17rem, 1fr);
+  }
+  .ev-tabs {
+    gap: 0.2rem;
+  }
+  .ev-tabs a {
+    flex-direction: column;
+    font-size: 0.77rem;
+  }
+  .ev-transport {
+    padding: 0.65rem;
+  }
+  .ev button,
+  .ev select {
+    padding: 0.4rem 0.55rem;
+  }
+}
+@media (max-width: 51rem) {
+  .ev-layout,
+  .ev-finale {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ev-board {
+    position: static;
+  }
+  .ev-walk {
+    display: block;
+    padding-inline: 0.85rem;
+  }
+  .ev-walk .walk-position {
+    margin: 0;
+  }
+  .ev-tabs a {
+    flex: 1 0 22%;
+    padding: 0.25rem 0;
+    gap: 0.1rem;
+  }
+  .ev-tabs {
+    margin-bottom: 0.75rem;
+  }
+  .ev-legend {
+    font-size: 0.76rem;
+    gap: 0.85rem;
+  }
+  .ev-readout {
+    font-size: 0.78rem;
+    padding: 0.7rem;
+  }
+  .ev-transport input {
+    order: 5;
+    flex-basis: 100%;
+  }
+  .ev-transport {
+    justify-content: space-between;
+    gap: 0.25rem;
+  }
+  .ev-transport button:first-child {
+    min-width: 3.25rem;
+  }
+  .ev-clock {
+    min-width: 3rem;
+  }
+  .ev-guide {
+    padding-inline: 0.4rem;
+  }
+}
