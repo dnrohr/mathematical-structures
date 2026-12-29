@@ -168,7 +168,7 @@ problem whose mathematical form they haven't recognized yet.
   hypothesis.
 - **Fast and quiet.** Every navigation is instant (static data, client-side routing).
   No loading spinners for core content. Apart from gentle graph settling, motion is
-  limited to visitor-controlled experiments in the Eigenvalue Tour. Provide pause,
+  limited to visitor-controlled experiments in guided walks. Provide pause,
   single steps, and reduced-motion support.
 - **Light and dark themes**, both first-class; graph and math rendering must remain
   legible in both.

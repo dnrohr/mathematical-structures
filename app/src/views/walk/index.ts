@@ -16,8 +16,8 @@ import { edgeClaim } from '../common/edge-claim';
 import { graphPanel } from '../common/graph-panel';
 import { nodeLink } from '../common/node-link';
 import type { View } from '../common/view';
-import { experiment } from '../eigen';
-import { chapters } from '../eigen/chapters';
+import { experiment } from '../lab/workspace';
+import { findLab } from '../lab/registry';
 
 export function walkHash(id: string, step: number): string {
   return step > 1 ? `#/walk/${id}?step=${String(step)}` : `#/walk/${id}`;
@@ -124,8 +124,13 @@ export function walkView(atlas: Atlas, id: string, step?: number): View | null {
     ),
   );
 
-  const lab =
-    id === 'eigenvalue-tour' && chapters[n - 1]?.slug === current.slug ? experiment(n) : null;
+  const def = findLab(id + '/' + current.slug);
+  let lab: ReturnType<typeof experiment> | undefined;
+  try {
+    if (def) lab = experiment(def);
+  } catch {
+    /* Reading and step navigation still work without graphics. */
+  }
   const el = h(
     'div',
     { class: lab ? 'walk content ev-walk' : 'walk content' },

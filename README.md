@@ -14,14 +14,22 @@ every merge to `main` deploys.
 
 ## Using the atlas
 
-**Try the [interactive Eigenvalue Tour](https://dnrohr.github.io/mathematical-structures/#/walk/eigenvalue-tour).**
-Drag a vector, couple two oscillators, follow probability and heat through a
-network, then draw a wave and test its symmetry. Each chapter has a ready
-example, keyboard controls, optional hints, and a mathematical explanation.
-Your browser remembers each experiment separately. Use **Preview from** to
-copy a network between steps 3–5 or a drawn profile from step 6 to step 7.
-**Restore previous** switches back to the snapshot from before the import.
-Shared links open the chapter without sending your local settings.
+**Explore the [18 interactive chapters](https://dnrohr.github.io/mathematical-structures/#/walks).**
+
+- [The Eigenvalue Tour](https://dnrohr.github.io/mathematical-structures/#/walk/eigenvalue-tour) connects vectors, oscillators, networks, and waves.
+- [From random walk to renormalization](https://dnrohr.github.io/mathematical-structures/#/walk/random-walk-to-renormalization) follows particles into diffusion, aggregation, and the scale microscope.
+- [The SAR Tour](https://dnrohr.github.io/mathematical-structures/#/walk/sar-tour) lets you edit a scene, trace projection rays, filter spatial frequencies, and focus synthetic radar echoes.
+
+Choose **Compare** in the first imaging chapter and set the right panel to
+**90 views**. Use **Show difference** to see what changes from the default
+12 views. Comparison panels are working copies. Use **Collections** in a
+chapter to name and save an experiment, export JSON, or preview a file before
+importing it. Files can hold up to 200 experiments and 8 MiB.
+
+Each chapter remembers its own settings. **Preview from** copies compatible
+inputs and **Restore previous** swaps back. Links share the chapter only.
+Visits and voluntary completion stay in the browser. Clearing site data
+removes local saves, so export collections you want to keep.
 
 The atlas is usable in three forms.
 

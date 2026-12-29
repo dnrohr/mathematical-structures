@@ -3774,3 +3774,356 @@ a.facet-chip.facet-zero {
     padding-inline: 0.4rem;
   }
 }
+
+/* Shared guided laboratories */
+:root {
+  --d-lab-a: #62e1cd;
+  --d-lab-b: #ffad79;
+  --d-lab-c: #c5acff;
+  --l-lab-a: #006d72;
+  --l-lab-b: #9b3f23;
+  --l-lab-c: #6740ad;
+}
+.ev canvas,
+.lab-index canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ev [hidden] {
+  display: none !important;
+}
+.ev input[type='range'] {
+  min-height: 1.8rem;
+}
+.ev .lab-actions input:not([type='range']),
+.ev .lab-pair select {
+  width: auto;
+  max-width: 100%;
+  background: var(--bg-raised);
+  color: var(--ink);
+  font: inherit;
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+  padding: 0.52rem;
+}
+.ev input[type='text'] {
+  cursor: text;
+}
+.ev-fields label {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 0.4rem;
+}
+.ev-fields label input {
+  grid-column: 1/-1;
+}
+.ev-fields label span {
+  overflow-wrap: anywhere;
+}
+.ev-preview .lab-span {
+  grid-column: 1/-1;
+}
+.ev:fullscreen,
+.lab-expanded {
+  background: var(--bg);
+  padding: 1rem 3vw;
+  overflow: auto;
+  margin: 0;
+}
+.lab-expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+}
+.lab-locked {
+  overflow: hidden;
+}
+.ev:fullscreen .ev-board,
+.lab-expanded .ev-board {
+  max-width: calc(145vh - 20rem);
+  margin: auto;
+  width: 100%;
+}
+.ev:fullscreen .ev-tabs,
+.lab-expanded .ev-tabs {
+  display: none;
+}
+.lab-actions,
+.lab-save-row,
+.lab-dialog header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0.6rem 0;
+}
+.ev .lab-toolbar {
+  gap: 0.5rem;
+  margin: -0.6rem 0 1rem;
+}
+.lab-toolbar a {
+  margin-left: auto;
+  font-size: 0.88rem;
+}
+.lab-toolbar [aria-pressed='true'] {
+  color: var(--ev-a);
+  border-color: currentColor;
+}
+.lab-dialog {
+  color: var(--ink);
+  background: var(--bg);
+  width: min(96vw, 92rem);
+  max-width: 96vw;
+  max-height: 94dvh;
+  border: 1px solid var(--rule);
+  border-radius: 1rem;
+  margin: auto;
+  padding: 0 1.35rem 1.35rem;
+}
+.lab-dialog::backdrop {
+  background: rgb(10 14 22 / 0.78);
+}
+.lab-dialog header {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  justify-content: space-between;
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
+  margin: 0;
+  padding: 0.7rem 0;
+}
+.lab-dialog header h2 {
+  margin: 0;
+  font:
+    1.6rem Georgia,
+    serif;
+}
+.lab-dialog label {
+  font-size: 0.85rem;
+  max-width: 100%;
+}
+.lab-dialog .lab-actions label {
+  display: grid;
+  gap: 0.3rem;
+}
+.lab-dialog .lab-actions {
+  align-items: end;
+}
+.lab-dialog button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+.lab-save-row {
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--rule);
+}
+.lab-save-row span {
+  flex: 1;
+  min-width: 10rem;
+  overflow-wrap: anywhere;
+}
+.lab-save-row small {
+  display: block;
+  color: var(--ink-muted);
+}
+.lab-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.lab-pair > label {
+  display: grid;
+  gap: 0.4rem;
+}
+.lab-pair .ev-layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+.lab-pair .ev-board {
+  position: static;
+}
+.lab-pair .ev-guide h2 {
+  font-size: 1.8rem;
+}
+.lab-pair .ev-transport input {
+  order: 5;
+  flex-basis: 100%;
+}
+.lab-delta {
+  max-width: 25rem;
+  margin: auto;
+}
+.lab-index {
+  max-width: 82rem;
+}
+.lab-index .walk-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+.lab-index .walk-card {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 1rem;
+  padding: 0 1.25rem 1rem;
+  display: flex;
+  flex-direction: column;
+}
+.lab-index .walk-card canvas {
+  width: calc(100% + 2.5rem);
+  margin: 0 -1.25rem 1rem;
+  background: linear-gradient(155deg, var(--code-bg), var(--bg-raised));
+}
+.lab-index .walk-card h2 {
+  font:
+    500 1.7rem/1.13 Georgia,
+    serif;
+  margin-bottom: 0.65rem;
+}
+.lab-index .walk-card h2 a {
+  text-decoration: none;
+}
+.lab-index .walk-route {
+  font: 0.88rem/1.5 var(--font-ui);
+  margin-top: 0.7rem;
+}
+.lab-index .lab-progress {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.3rem;
+  padding: 0.62rem 0;
+  border-top: 1px solid var(--rule);
+  text-decoration: none;
+  align-items: baseline;
+}
+.lab-progress:first-child {
+  margin-top: 0.65rem;
+}
+.lab-progress small {
+  color: var(--ink-muted);
+}
+.lab-progress.complete small {
+  font-weight: bold;
+  color: var(--link);
+}
+.lab-progress.complete small::before {
+  content: '✓ ';
+}
+.lab-progress.explored small {
+  font-style: italic;
+}
+.lab-index a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 60rem) {
+  .lab-index .walk-list {
+    grid-template-columns: 1fr;
+  }
+  .lab-index .walk-card canvas {
+    height: 11rem;
+    object-fit: cover;
+  }
+}
+@media (max-width: 48rem) {
+  .lab-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lab-dialog {
+    padding: 0 0.7rem 0.7rem;
+  }
+  .ev .lab-toolbar {
+    margin: 0.25rem 0 0.8rem;
+  }
+  .ev:fullscreen .ev-board,
+  .lab-expanded .ev-board {
+    max-width: 100%;
+  }
+}
+/* Keep diagrams visible alongside longer control groups. */
+body:has(.ev-walk) .site-header {
+  position: static;
+}
+.lab-dialog .ev {
+  margin-top: 0;
+}
+.lab-dialog .lab-actions label {
+  min-width: 0;
+}
+.lab-slot,
+.lab-pair label {
+  min-width: 0;
+}
+.lab-pair .ev-guide .ev-eyebrow,
+.lab-pair .ev-guide .ev-question + p {
+  display: none;
+}
+.lab-pair .ev-guide h2 {
+  font-size: 1.5rem;
+  margin: 0.25rem 0;
+}
+.lab-pair .ev-layout {
+  gap: 0.75rem;
+}
+.lab-dialog .lab-save-row button {
+  flex-shrink: 0;
+}
+.lab-index .walk-card .summary {
+  font: normal 0.94rem/1.5 var(--font-ui);
+  color: var(--ink-muted);
+}
+.lab-index .walk-card .walk-route {
+  margin-bottom: 1rem;
+}
+.lab-index .walk-card h2 {
+  min-height: 2.3em;
+}
+.lab-index .walk-card canvas {
+  height: 10rem;
+  object-fit: cover;
+}
+.ev .lab-toolbar button:focus-visible,
+.ev button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+@media (min-width: 49rem) and (min-height: 680px) {
+  .lab-pair .ev-board {
+    position: sticky;
+    top: 4rem;
+    z-index: 2;
+  }
+  .lab-pair .ev-board :is(canvas, svg) {
+    max-height: 29vh;
+    object-fit: contain;
+  }
+  .lab-pair .ev-board .ev-interactive {
+    max-height: none;
+    max-width: min(100%, 48vh);
+    margin-inline: auto;
+  }
+  .lab-pair .ev-board .ev-readout {
+    font-size: 0.78rem;
+    min-height: 0;
+    padding: 0.4rem;
+  }
+  .lab-pair .ev-transport {
+    padding: 0.5rem;
+  }
+  .lab-pair .ev input {
+    scroll-margin-top: 65vh;
+  }
+}
+@media (max-width: 60rem) {
+  .lab-index .walk-card h2 {
+    min-height: 0;
+  }
+}
+@media (max-height: 40rem) {
+  .ev:fullscreen .ev-board,
+  .lab-expanded .ev-board {
+    max-width: 100%;
+    position: static;
+  }
+}

@@ -501,6 +501,28 @@ list), which is simultaneously the accessibility story and the spec's
 "typographically driven" register. Strength is never encoded by color alone —
 line style and a text badge always accompany it.
 
+### 5.5 Interactive walks
+
+The walk view looks up a laboratory by walk ID and concept slug in
+`app/src/views/lab/registry.ts`. This keeps repeated concepts independent.
+The authored walk still owns its URLs, bridge explanations and graph.
+Every panel owns a snapshot, clock and renderer. Comparison uses detached
+copies. Only a panel on the chapter route writes automatic saves.
+
+Small snapshots and progress use browser storage. The original
+`atlas:eigen:v1:` keys remain readable. IndexedDB holds named copies.
+Version 1 JSON exports preserve the inputs and seeds used to regenerate
+measurements. Validate the entire file before importing it with new IDs.
+The explicit transfer list controls which inputs can cross model boundaries.
+
+The random walk uses independent seeded steps and a separate stream for
+subsequent diffusion. The finite periodic Ising example uses majority blocking.
+Tomography projects a 64 × 64 grid into parallel detector bins. Radar uses
+complex point responses in normalized units. Its matched filter integrates
+a flat frequency band analytically. Each panel that needs expensive focusing
+or lattice updates has one worker. Only the latest requested result may paint.
+The synchronous numerical functions also support tests and worker fallback.
+
 ## 6. Data contract summary
 
 | Artifact | Producer | Consumer | Versioning |

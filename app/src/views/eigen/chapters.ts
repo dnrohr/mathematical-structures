@@ -195,6 +195,7 @@ export interface Snapshot {
   samples: number[];
   time: number;
   speed?: number;
+  input?: number[];
 }
 export function initial(ch: Chapter): Snapshot {
   return {
