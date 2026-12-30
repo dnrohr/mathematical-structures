@@ -31,26 +31,28 @@ export const chapters: Chapter[] = [
   {
     slug: 'eigenvalues',
     title: 'Hidden directions',
-    question: 'Which arrows stay on their line?',
+    question: 'What if every real arrow turns?',
     intro:
-      'Drag the dashed arrow around the circle. Press Play to see the grid transform. The solid arrow ends at Av.',
-    hint: 'Try 45° with the stretch preset. Then look for a second direction at right angles to the first.',
-    math: 'Av = λv. When the arrows line up, the signed length of the image of a unit vector gives λ. A negative value reverses direction.',
+      'Drag the dashed arrow and press Play. Compare the real grid with the eigenvalues on the complex plane. The dotted circle marks unit magnitude.',
+    hint: 'Try Quarter turn. No real arrow stays on its line, but (1, −i) is an eigenvector with eigenvalue i. Try Stretch at 45° for a real mode.',
+    math: 'Av = λv for a nonzero vector v. In a discrete update, |λ| sets the amplitude factor and arg λ sets the phase advance. Real matrices pair each nonreal mode with its complex conjugate.',
     deeper:
-      'Write Av as a component along v and one perpendicular to v. For a unit vector, the first coefficient is v · Av. The second is the signed area det[v, Av]. An eigenvector makes that area zero. A quarter turn has no real eigenvectors.',
+      'For two independent eigenvectors, A = P diag(λ₁, λ₂) P⁻¹. For λ = α + iβ and v = p + iq, Ap = αp − βq and Aq = βp + αq. In the real basis [p, q] this is a scaled rotation. In the original coordinates a circle can look like an ellipse. A shear has only one eigenline.',
     connection:
       'A spring system selects special directions in the space of possible displacements. Each one lets the masses oscillate in a fixed pattern.',
     controls: [
       ['angle', 'Direction (°)', 0, 360, 1, 18],
-      ['a', 'Matrix a', -2, 2, 0.1, 1.2],
-      ['b', 'Matrix b', -2, 2, 0.1, 0.6],
+      ['a', 'Matrix a', -2, 2, 0.1, 0.8],
+      ['b', 'Matrix b', -2, 2, 0.1, -0.6],
       ['c', 'Matrix c', -2, 2, 0.1, 0.6],
-      ['d', 'Matrix d', -2, 2, 0.1, 1.2],
+      ['d', 'Matrix d', -2, 2, 0.1, 0.8],
     ],
     presets: [
       ['Stretch', { a: 1.2, b: 0.6, c: 0.6, d: 1.2 }],
       ['Reverse', { a: 2, b: 0, c: 0, d: -1 }],
       ['Quarter turn', { a: 0, b: -1, c: 1, d: 0 }],
+      ['Spiral', { a: 0.6, b: -0.8, c: 0.2, d: 0.6 }],
+      ['Shear', { a: 1, b: 1, c: 0, d: 1 }],
     ],
     duration: 1,
     rate: 0.45,

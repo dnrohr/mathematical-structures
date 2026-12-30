@@ -1,4 +1,5 @@
 import type { Snapshot } from './chapters';
+import { analyze, concise } from './spectral';
 import {
   diffuse,
   edges,
@@ -95,10 +96,32 @@ export function draw(
   if (chapter === 1) {
     const [aa, bb, cc, dd] = ['a', 'b', 'c', 'd'].map(get) as [number, number, number, number];
     const m = transform((get('angle') * tau) / 360, aa, bb, cc, dd);
-    const scale = 154 / Math.max(1.45, Math.hypot(aa, bb), Math.hypot(cc, dd));
+    const { pair } = analyze([aa, bb, cc, dd]);
+    const alpha = pair.first,
+      beta = pair.second;
+    const radius = Math.hypot(alpha, beta),
+      theta = Math.atan2(beta, alpha);
+    // In the complex-pair case J = (A − αI)/β satisfies J² = −I.
+    // Follow the continuous rotation in modal coordinates, landing exactly at A.
+    function coefficients(f: number) {
+      if (f === 0 || f === 1 || !pair.complex) return [1 - f, f] as const;
+      const amplitude = radius ** f;
+      const weight = (amplitude * Math.sin(f * theta)) / beta;
+      return [amplitude * Math.cos(f * theta) - alpha * weight, weight] as const;
+    }
+    const [identity, weight] = coefficients(t);
+    const scale =
+      154 /
+      Math.max(
+        1.45,
+        Math.hypot(aa, bb),
+        Math.hypot(cc, dd),
+        Math.hypot(identity + weight * aa, weight * bb),
+        Math.hypot(weight * cc, identity + weight * dd),
+      );
     const xy = (x: number, y: number): Point => [
-      320 + scale * ((1 - t) * x + t * (aa * x + bb * y)),
-      190 - scale * ((1 - t) * y + t * (cc * x + dd * y)),
+      320 + scale * (identity * x + weight * (aa * x + bb * y)),
+      190 - scale * (identity * y + weight * (cc * x + dd * y)),
     ];
     for (let i = -6; i <= 6; i++) {
       line([
@@ -113,6 +136,18 @@ export function draw(
       line([xy(-6, i), xy(6, i)], a, i ? 1 : 2, '', i ? 0.22 : 0.48);
     }
     dot(320, 190, scale, 'none', b, 1.5, 0.65).setAttribute('stroke-dasharray', '3 6');
+    if (pair.complex) {
+      const path: Point[] = [];
+      for (let i = 0; i <= 192; i++) {
+        const [q, r] = coefficients(i / 24);
+        const X = 320 + scale * (q * m.x + r * m.u),
+          Y = 190 - scale * (q * m.y + r * m.v);
+        if (Math.abs(X - 320) > 680 || Math.abs(Y - 190) > 430) break;
+        path.push([X, Y]);
+        if (i % 24 === 0 && i > 0) dot(X, Y, 3.2, c);
+      }
+      line(path, c, 2, '4 4', 0.85);
+    }
     const x = scale * m.x,
       y = -scale * m.y,
       [u, w] = xy(m.x, m.y);
@@ -136,21 +171,23 @@ export function draw(
     label(u + (u > 320 ? -23 : 23), w - 12, t === 1 ? 'Av' : 'v(t)', a, 20);
     return (
       'A = [' +
-      aa +
+      concise(aa) +
       '  ' +
-      bb +
+      concise(bb) +
       ' ; ' +
-      cc +
+      concise(cc) +
       '  ' +
-      dd +
+      concise(dd) +
       ']   ·   Av = (' +
       fmt(m.u) +
       ', ' +
       fmt(m.v) +
       ')   ·   ' +
-      (m.residual < 1e-8
-        ? 'Eigenvector!  λ = ' + fmt(m.scale)
-        : 'Off-axis component  ' + fmt(m.residual))
+      (pair.complex
+        ? 'Dots: repeated steps'
+        : m.residual <= 1e-10 * Math.max(Number.MIN_VALUE, Math.hypot(aa, bb, cc, dd))
+          ? 'Eigenvector!  λ = ' + concise(m.scale)
+          : 'Off-axis component  ' + fmt(m.residual))
     );
   }
   if (chapter === 2) {

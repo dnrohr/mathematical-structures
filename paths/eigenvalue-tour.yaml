@@ -4,17 +4,17 @@
 # bridging note the validator requires.
 title: The eigenvalue tour
 summary: >
-  One question — which patterns does an operator preserve, except for a
-  change of scale? — walked through its dialects: normal modes in
+  Follow a rotating arrow into the complex plane, then build a matrix
+  from its eigenpairs. Trace the same idea through normal modes in
   mechanics, relaxation and mixing in probability, spectra of networks,
   decay modes of diffusion, Fourier modes — and, at the end, the symmetry
   principle that explains why the same modes keep being selected.
 steps:
   - slug: eigenvalues
     note: >-
-      The hub itself. One question — which directions survive an operator
-      unchanged except for scale? — and every later stop is this question
-      in a field's costume.
+      Try a quarter turn. Where are its eigenvectors if every real arrow
+      turns? Find the conjugate pair, then change its magnitude to turn
+      a circle into a spiral.
   - slug: harmonic-oscillator
     note: >-
       The mechanics dialect: coupled oscillators decouple into normal

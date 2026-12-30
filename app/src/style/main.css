@@ -4127,3 +4127,136 @@ body:has(.ev-walk) .site-header {
     position: static;
   }
 }
+
+/* First chapter: real grid and complex spectrum. */
+.eig-spectrum {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 0.85rem 1rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.9rem;
+}
+.eig-plane {
+  position: relative;
+  flex: 0 0 8rem;
+  aspect-ratio: 150/126;
+  color: var(--ink-muted);
+  font: 0.72rem var(--font-mono);
+}
+.eig-plane::before,
+.eig-plane::after {
+  content: '';
+  position: absolute;
+  background: var(--ev-grid);
+}
+.eig-plane::before {
+  left: 0;
+  width: 100%;
+  height: 1px;
+  top: 50%;
+}
+.eig-plane::after {
+  top: 0;
+  height: 100%;
+  width: 1px;
+  left: 50%;
+}
+.eig-plane span {
+  position: absolute;
+}
+.eig-circle,
+.eig-root {
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  aspect-ratio: 1;
+}
+.eig-circle {
+  border: 1.5px dashed var(--ink-muted);
+}
+.eig-root {
+  width: 0.62rem;
+  background: var(--ev-a);
+  z-index: 1;
+}
+.eig-root.second {
+  background: var(--ev-b);
+}
+.eig-re {
+  right: 0;
+  top: 55%;
+}
+.eig-im {
+  left: 55%;
+  top: 0;
+}
+.eig-roots {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.eig-roots div,
+.eig-preview strong {
+  font: 0.87rem/1.6 var(--font-mono);
+}
+.eig-roots small {
+  display: block;
+  color: var(--ink-muted);
+  font-size: 0.83rem;
+}
+.ev .eig-builder {
+  margin-top: 1rem;
+  padding: 0.85rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.75rem;
+  background: var(--bg-raised);
+}
+.eig-builder .ev-presets {
+  margin: 0.8rem 0;
+}
+.ev .eig-builder button[aria-pressed='true'],
+.ev .eig-builder > button {
+  background: var(--ev-a);
+  color: var(--ev-paper);
+}
+.ev .eig-builder > button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.eig-builder p,
+.eig-inputs {
+  font-size: 0.86rem;
+}
+.eig-inputs,
+.eig-preview {
+  display: grid;
+  gap: 0.55rem;
+}
+.eig-inputs {
+  margin-top: 0.6rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ev .eig-inputs input {
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  padding: 0.4rem;
+  font: 1rem var(--font-mono);
+  cursor: text;
+  border-radius: 0.3rem;
+}
+.eig-preview {
+  padding: 0.8rem 0;
+  overflow-wrap: anywhere;
+}
+.ev-board:has(.eig-spectrum) svg {
+  max-width: min(100%, 84vh);
+  margin: auto;
+}
+@media (max-width: 40rem) {
+  .eig-spectrum {
+    flex-direction: column;
+    gap: 0.3rem;
+    text-align: center;
+  }
+}

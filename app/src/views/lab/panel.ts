@@ -1,4 +1,6 @@
 import { computation } from './compute';
+import { eigenBuilder } from '../eigen/builder';
+import { concise } from '../eigen/spectral';
 import { h } from '../common/dom';
 import { edges, N, seq, tau, wave } from '../eigen/math';
 import { draw, fmt, ns, points } from '../eigen/draw';
@@ -43,6 +45,15 @@ export function panel(ch: Lab, working?: Snapshot, changed?: () => void) {
       status.textContent = 'Browser storage is unavailable. Export a collection to keep your work.';
   }
   const display = h('div', { class: 'ev-readout' });
+  const builder =
+    n === 1
+      ? eigenBuilder(([a, b, c, d], pair) => {
+          Object.assign(state.values, { a, b, c, d });
+          state.input = pair;
+          state.time = 1;
+          commit();
+        })
+      : undefined;
   const fields = h('div', { class: 'ev-fields' });
   const timeline = h('input', {
     type: 'range',
@@ -62,10 +73,17 @@ export function panel(ch: Lab, working?: Snapshot, changed?: () => void) {
   function render() {
     speeds.value = String(state.speed ?? (reduced.matches ? 0.25 : 1));
     const v = state.values;
+    builder?.render(state);
     if (v.edge) v.weight = state.weights[v.edge - 1]!;
     if (v.sample) v.height = state.samples[v.sample - 1]!;
     for (const [key, [el, out]] of inputs) {
       const val = v[key]!;
+      if (builder && key !== 'angle') {
+        const bound = Math.max(2, Math.ceil(Math.abs(val)));
+        el.min = String(-bound);
+        el.max = String(bound);
+        el.step = Math.abs(val * 10 - Math.round(val * 10)) < 1e-12 ? '0.1' : 'any';
+      }
       el.value = String(val);
       const text =
         key === 'law' && state.input
@@ -77,7 +95,9 @@ export function panel(ch: Lab, working?: Snapshot, changed?: () => void) {
                 ? 'ABCDEF'[val - 1]!
                 : key === 'edge'
                   ? val + ' · ' + edgeName(val - 1)
-                  : fmt(val)));
+                  : builder
+                    ? concise(val)
+                    : fmt(val)));
       out.textContent = text;
       el.setAttribute('aria-valuetext', text);
     }
@@ -181,6 +201,8 @@ export function panel(ch: Lab, working?: Snapshot, changed?: () => void) {
   };
   function update(values: Values) {
     const v = state.values;
+    if (builder && Object.keys(values).some((k) => ['a', 'b', 'c', 'd'].includes(k)))
+      delete state.input;
     for (const k of Object.keys(values)) if (k in v) v[k] = values[k]!;
     if (values.at !== undefined) state.time = values.at;
     ch.edit?.(state, values);
@@ -372,6 +394,7 @@ export function panel(ch: Lab, working?: Snapshot, changed?: () => void) {
     h('p', { class: 'ev-question' }, ch.question),
     h('p', {}, ch.intro),
     presets,
+    builder?.draft,
     fields,
     copy('Reveal a hint', ch.hint),
     copy('Show the math', ch.math),
@@ -393,6 +416,7 @@ export function panel(ch: Lab, working?: Snapshot, changed?: () => void) {
     stage,
     display,
     controls,
+    builder?.info,
   );
   const tabs = h(
     'nav',

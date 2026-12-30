@@ -124,3 +124,36 @@ test('invalid snapshots fall back and a paused oscillator reloads', async ({ pag
   await expect(page.getByLabel('Right displacement')).toHaveValue('-0.8');
   await expect(page.locator('.ev-clock')).toHaveText('t = 0.1');
 });
+test('builds and restores complex and real eigenpairs without applying invalid drafts', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 850 });
+  await page.goto(route(1));
+  await page.getByText('Quarter turn', { exact: true }).click();
+  const summary = page.getByText('Build from eigenpairs', { exact: true });
+  await summary.click();
+  const inputs = page.locator('.eig-inputs input'),
+    apply = page.getByRole('button', { name: 'Generate matrix' });
+  await expect(page.locator('.eig-spectrum')).toContainText('λ₁ = i');
+  await inputs.nth(1).fill('0');
+  await expect(apply).toBeDisabled();
+  await expect(page.locator('.eig-preview')).toContainText('nonzero imaginary');
+  await inputs.nth(1).fill('-3');
+  await inputs.nth(5).fill('2');
+  await apply.click();
+  await expect(page.locator('.eig-spectrum')).toContainText('λ₁ = 3i');
+  await page.reload();
+  await summary.click();
+  await expect(inputs.nth(5)).toHaveValue('2');
+  await expect(inputs.nth(1)).toHaveValue('-3');
+  await page.getByRole('button', { name: 'Two real' }).click();
+  await inputs.nth(5).fill('0');
+  await expect(apply).toBeDisabled();
+  await expect(page.locator('.eig-spectrum')).toContainText('λ₁ = 3i');
+  await inputs.nth(5).fill('1');
+  await apply.click();
+  await expect(page.locator('.eig-spectrum')).toContainText('Two real modes');
+  await page.getByText('Shear', { exact: true }).click();
+  await expect(apply).toBeDisabled();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});

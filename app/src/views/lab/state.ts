@@ -1,4 +1,5 @@
 import { initial } from '../eigen/chapters';
+import { matrix, limit, checkSavedPair } from '../eigen/spectral';
 import { id, eigen, type Lab, type Snapshot } from './types';
 const memory = new Map<string, string>();
 function key(l: Lab, prior: boolean) {
@@ -42,12 +43,20 @@ export function validate(l: Lab, data: Snapshot): Snapshot {
   if (data.speed !== undefined && [0.25, 0.5, 1, 2].includes(data.speed)) s.speed = data.speed;
   for (const [k, , min, max, step] of l.controls) {
     const x = data.values[k]!;
-    if (!valid(x, min, max) || (Number.isInteger(step) && !Number.isInteger(x)))
+    const entry = l.eigenIndex === 1 && k !== 'angle';
+    if (
+      !(entry ? valid(x, -limit, limit) : valid(x, min, max)) ||
+      (Number.isInteger(step) && !Number.isInteger(x))
+    )
       throw Error('Invalid ' + k);
     s.values[k] = x;
   }
   if (data.input !== undefined) {
-    if (!Array.isArray(data.input) || !data.input.every(Number.isFinite) || !l.valid?.(data.input))
+    if (
+      !Array.isArray(data.input) ||
+      !data.input.every(Number.isFinite) ||
+      !(l.eigenIndex === 1 ? checkSavedPair(data.input, matrix(s.values)) : l.valid?.(data.input))
+    )
       throw Error('Invalid transfer data');
     s.input = data.input.slice();
   }
