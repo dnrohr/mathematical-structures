@@ -3,9 +3,10 @@ canonical_name: Eigenvalues and spectral decomposition
 node_type: operation
 status: established
 summary: >
-  Which directions, patterns, or modes are preserved by an operator except
-  for a change of scale? Diagonalization replaces a coupled transformation
-  with independent scalar actions along those modes.
+  How can a matrix turn an arrow through a quarter turn when it has no
+  real eigenvectors? Complex eigenvalues reveal phase as well as scale.
+  A complete set of independent eigenvectors and their eigenvalues lets
+  you build the matrix, too.
 fields: [control, mechanics, probability, networks, statistics, quantum, pde]
 aliases:
   - name: poles / modes / damping / dominant poles / spectral abscissa
@@ -24,7 +25,7 @@ aliases:
     field: pde
 assumptions:
   - linearity
-  - diagonalizability (else Jordan/defective cases)
+  - diagonalizability over the chosen field for a full eigenbasis
 canonical_examples:
   - Coupled oscillators decoupling into normal modes
   - Transition-matrix eigenvalue 1 giving the stationary distribution
@@ -34,11 +35,40 @@ sections:
   - notebook-v0#13-next-nodes-to-stress-test-the-framework
 ---
 
-Eigenvalues are a high-connectivity node in the map because they answer a
-recurring question: which directions, patterns, or modes are preserved by an
-operator except for a change of scale? For a linear operator $A$, an
-eigenvector $v$ satisfies $A v = \lambda v$. The vector retains its direction;
-the eigenvalue $\lambda$ records the action of the operator along that mode.
+An eigenvector is a **nonzero** vector $v$ satisfying $Av=\lambda v$.
+For a real eigenvector, a positive eigenvalue stretches or shrinks the
+arrow (or leaves it alone), a negative one also reverses it, and zero
+sends it to the origin. What happens when every real arrow turns?
+
+## A quarter turn
+
+The matrix $A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ takes $(x,y)$ to
+$(-y,x)$. No real line through the origin stays fixed. Allow complex
+coordinates and try $v=(1,-i)^T$. Then $Av=(i,1)^T=iv$.
+Because $A$ is real, conjugating both sides gives the second eigenpair,
+$-i$ and $(1,i)^T$.
+
+For repeated steps $x_{k+1}=Ax_k$, each complex mode picks up a factor
+$\lambda^k$. Each step multiplies its amplitude by $|\lambda|$ and advances
+its phase by $\arg\lambda$ for $\lambda\ne0$. Here $i^4=1$, so four steps
+bring every arrow home. Change $i$ to $0.8i$ and the arrow spirals inward.
+
+## Build the matrix from its modes
+
+Eigenvalues alone leave the directions unspecified. Put independent
+eigenvectors in the columns of $P$ and their matching eigenvalues on the
+diagonal of $\Lambda$. Then $AP=P\Lambda$ gives $A=P\Lambda P^{-1}$.
+
+For a real two-dimensional matrix, one nonreal eigenpair
+$\lambda=\alpha+i\beta$, $v=p+iq$ supplies its conjugate partner.
+Matching real and imaginary parts gives $Ap=\alpha p-\beta q$ and
+$Aq=\beta p+\alpha q$. Try $p=(1,0)^T$, $q=(0,-1)^T$ and $\lambda=i$
+to recover the quarter turn. The real vectors $p,q$ must be independent
+so these equations determine the action on the whole plane.
+
+A repeated real eigenvalue with two independent eigenvectors gives
+$A=\lambda I$. A shear has only one eigenvector direction. Its eigenpairs
+alone cannot tell you how far it shears.
 
 ## The reusable move: find the natural coordinates
 
